@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Acessível</title>
+  <style>
+    /* Reset básico e variáveis de acessibilidade */
+    :root {
+      --cor-fundo: #F8F9FA;
+      --cor-texto: #111111;
+      --cor-primaria: #003366; /* Azul escuro de alto contraste */
+      --cor-secundaria: #005A9C;
+      --cor-destaque: #D9381E; /* Vermelho forte para alertas/ajuda */
+      --cor-cartao: #FFFFFF;
+      --cor-borda: #CCCCCC;
+      --fonte-principal: Arial, Helvetica, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--fonte-principal);
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.8;
+      font-size: 1.25rem; /* 20px base para leitura confortável */
+    }
+
+    /* Atalho de acessibilidade para navegação via teclado */
+    .pular-navegacao {
+      position: absolute;
+      top: -50px;
+      left: 10px;
+      background: var(--cor-destaque);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      z-index: 100;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .pular-navegacao:focus {
+      top: 10px;
+    }
+
+    /* Cabeçalho e Navegação */
+    header {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 4px solid var(--cor-destaque);
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      font-weight: bold;
+      font-size: 1.2rem;
+      padding: 8px 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: #FFFFFF;
+      color: var(--cor-primaria);
+      outline: 3px solid #FFFFFF;
+    }
+
+    /* Layout Geral */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+      padding-top: 20px;
+    }
+
+    h1, h2, h3 {
+      color: var(--cor-primaria);
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-bottom: 3px solid var(--cor-secundaria);
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-top: 15px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    /* Banner Inicial */
+    .banner {
+      background-color: #EBF3FA;
+      border: 3px solid var(--cor-secundaria);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .banner h1 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    .banner p {
+      font-size: 1.35rem;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Botão de Ajuda em Destaque */
+    .btn-ajuda {
+      display: inline-block;
+      background-color: var(--cor-destaque);
+      color: #FFFFFF;
+      font-size: 1.6rem;
+      font-weight: bold;
+      padding: 20px 35px;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 3px solid #900C3F;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .btn-ajuda:hover,
+    .btn-ajuda:focus {
+      background-color: #B02A15;
+      transform: scale(1.05);
+      outline: 4px solid #000000;
+    }
+
+    /* Cartões e Grades de Conteúdo */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background-color: var(--cor-cartao);
+      border: 2px solid var(--cor-borda);
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .card-alerta {
+      border-left: 8px solid var(--cor-destaque);
+      background-color: #FFF5F5;
+    }
+
+    .card-sucesso {
+      border-left: 8px solid #2E7D32;
+      background-color: #F1F8E9;
+    }
+
+    /* Listas Acessíveis */
+    ul.lista-dicas {
+      list-style-type: square;
+      margin-left: 30px;
+      margin-bottom: 20px;
+    }
+
+    ul.lista-dicas li {
+      margin-bottom: 12px;
+    }
+
+    /* Seção de Ajuda Rápida / Contatos */
+    .caixa-contato {
+      background-color: #FFF3CD;
+      border: 2px solid #856404;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+      border-top: 4px solid var(--cor-destaque);
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      body {
+        font-size: 1.15rem;
+      }
+
+      .banner h1 {
+        font-size: 1.8rem;
+      }
+
+      .btn-ajuda {
+        width: 100%;
+        text-align: center;
+        padding: 15px 20px;
+        font-size: 1.3rem;
+      }
+
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atalho para leitores de tela e navegação por teclado -->
+  <a href="#conteudo-principal" class="pular-navegacao">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-container">
+      <a href="#inicio" class="logo">Internet Segura para Idosos</a>
+      <nav aria-label="Navegação Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#dicas">Dicas</a></li>
+          <li><a href="#direitos">Direitos</a></li>
+          <li><a href="#golpes">Golpes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="conteudo-principal">
+
+    <!-- SEÇÃO 1: INÍCIO -->
+    <section id="inicio" class="banner">
+      <h1>Sua Segurança na Internet Vem em Primeiro Lugar</h1>
+      <p>Aprenda a usar o celular e o computador com tranquilidade, sem medo de cair em armadilhas digitais.</p>
+      
+      <!-- Botão de Ajuda em Grande Destaque -->
+      <a href="#ajuda-urgente" class="btn-ajuda" role="button">
+        Preciso de Ajuda Agora!
+      </a>
+    </section>
+
+    <!-- SEÇÃO 2: DICAS -->
+    <section id="dicas">
+      <h2>Dicas de Segurança Digital</h2>
+      <p>Pense na internet como uma rua movimentada. Siga estas orientações simples para se proteger no dia a dia:</p>
+
+      <div class="grid">
+        <div class="card card-sucesso">
+          <h3>1. Senhas Fortes e Seguras</h3>
+          <p>Não use datas de aniversário nem nomes de familiares nas suas senhas. Misture letras, números e nunca anote a senha no verso do cartão banco.</p>
+        </div>
+
+        <div class="card card-sucesso">
+          <h3>2. Cuidado com Links</h3>
+          <p>Não clique em links enviados por pessoas desconhecidas no WhatsApp ou E-mail. Na dúvida, converse com um parente antes de abrir.</p>
+        </div>
+
+        <div class="card card-sucesso">
+          <h3>3. Dados Pessoais são Secretos</h3>
+          <p>Bancos e órgãos públicos não ligam pedindo senhas ou códigos enviados para o seu celular. Nunca forneça esses dados por telefone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: DIREITOS -->
+    <section id="direitos">
+      <h2>Seus Direitos na Internet</h2>
+      <p>A lei brasileira protege você no ambiente virtual. Conheça as principais leis e garantias que protegem sua privacidade e o seu bolso:</p>
+
+      <div class="card">
+        <h3>Estatuto da Pessoa Idosa</h3>
+        <p>Garante prioridade e proteção contra qualquer tipo de discriminação, exploração financeira ou violação de privacidade, inclusive no meio digital.</p>
+      </div>
+
+      <div class="card" style="margin-top: 15px;">
+        <h3>Lei Geral de Proteção de Dados (LGPD)</h3>
+        <p>Empresas e sites só podem usar suas informações pessoais com a sua autorização. Você tem o direito de saber exatamente como seus dados estão sendo utilizados.</p>
+      </div>
+
+      <div class="card" style="margin-top: 15px;">
+        <h3>Código de Defesa do Consumidor</h3>
+        <p>Nas compras feitas pela internet, você tem até <strong>7 dias</strong> para se arrepender, cancelar o pedido e receber todo o seu dinheiro de volta.</p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: GOLPES -->
+    <section id="golpes">
+      <h2>Como Identificar e Evitar Golpes</h2>
+      <p>Os golpistas usam histórias falsas para enganar as pessoas. Veja os exemplos mais comuns:</p>
+
+      <div class="grid">
+        <div class="card card-alerta">
+          <h3>Golpe do WhatsApp Falso</h3>
+          <p><strong>O que é:</strong> Alguém usa a foto de um filho ou neto com um número novo dizendo que precisa de dinheiro urgente.</p>
+          <p><strong>O que fazer:</strong> Ligue para o número antigo do seu parente para confirmar antes de fazer qualquer envio de dinheiro.</p>
+        </div>
+
+        <div class="card card-alerta">
+          <h3>Falso Banco ou Falsa Central</h3>
+          <p><strong>O que é:</strong> Uma ligação informando uma compra suspeita no seu cartão e pedindo para você confirmar senhas ou transferir valores.</p>
+          <p><strong>O que fazer:</strong> Desligue a chamada imediatamente. Pegue o seu cartão de crédito e ligue para o número oficial que está impresso atrás dele.</p>
+        </div>
+
+        <div class="card card-alerta">
+          <h3>Prêmios e Promoções Falsas</h3>
+          <p><strong>O que é:</strong> Mensagens dizendo que você ganhou uma casa, carro ou benefício do governo, mas precisa pagar uma taxa para receber.</p>
+          <p><strong>O que fazer:</strong> Desconfie! Se você não se inscreveu, não há prêmio a receber. Nunca pague nada para receber um prêmio.</p>
+        </div>
+      </div>
+
+      <!-- Área de Ajuda Urgente (Linkada ao botão do banner) -->
+      <div id="ajuda-urgente" class="caixa-contato">
+        <h3>Acha que caiu em um golpe? O que fazer agora:</h3>
+        <ul class="lista-dicas">
+          <li><strong>Avise seu banco:</strong> Ligue imediatamente para a central do seu banco e peça o bloqueio do aplicativo e dos cartões.</li>
+          <li><strong>Avise um familiar:</strong> Peça ajuda a alguém de sua confiança para acompanhar o processo com você.</li>
+          <li><strong>Registre um Boletim de Ocorrência (BO):</strong> Procure a Delegacia de Polícia mais próxima ou faça pela internet com ajuda.</li>
+          <li><strong>Disque 100:</strong> Serviço público e gratuito para denúncias de violações de direitos.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Site educativo focado na segurança e bem-estar do idoso.</p>
+    <p>Desenvolvido com carinho para promover a inclusão e segurança digital.</p>
+  </footer>
+
+</body>
+</html>
