@@ -3,105 +3,301 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Segurança Digital para Todos - Guia Acessível</title>
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
-    /* Reset básico e variáveis de acessibilidade */
+    /* Reset Básico e Variáveis de Tema */
     :root {
-      --cor-fundo: #F8F9FA;
-      --cor-texto: #111111;
-      --cor-primaria: #003366; /* Azul escuro de alto contraste */
-      --cor-secundaria: #005A9C;
-      --cor-destaque: #D9381E; /* Vermelho forte para alertas/ajuda */
-      --cor-cartao: #FFFFFF;
-      --cor-borda: #CCCCCC;
-      --fonte-principal: Arial, Helvetica, sans-serif;
+      --cor-fundo: #F4F7F6;
+      --cor-card: #FFFFFF;
+      --cor-texto: #1C2833;
+      --cor-texto-suave: #4A5568;
+      --cor-primaria: #0F4C81;     /* Azul Confiança */
+      --cor-primaria-hover: #0A3357;
+      --cor-secundaria: #2E7D32;   /* Verde Segurança */
+      --cor-destaque: #D9381E;     /* Vermelho Alerta/Ajuda */
+      --cor-destaque-hover: #B02A15;
+      --cor-alerta-fundo: #FFF5F5;
+      --cor-sucesso-fundo: #F0FDF4;
+      --cor-borda: #E2E8F0;
+      --fonte-tamanho-base: 125%;   /* ~20px para excelente legibilidade */
+      --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --raio-borda: 12px;
     }
 
-    * {
+    /* Tema de Alto Contraste / Modo Escuro */
+    body.alto-contraste {
+      --cor-fundo: #121212;
+      --cor-card: #1E1E1E;
+      --cor-texto: #FFFFFF;
+      --cor-texto-suave: #E0E0E0;
+      --cor-primaria: #64B5F6;
+      --cor-primaria-hover: #90CAF9;
+      --cor-secundaria: #81C784;
+      --cor-destaque: #FF5252;
+      --cor-destaque-hover: #FF8A80;
+      --cor-alerta-fundo: #2A1212;
+      --cor-sucesso-fundo: #122A16;
+      --cor-borda: #444444;
+    }
+
+    * {<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
       box-sizing: border-box;
-      margin: 0;
+      margin: 0;<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
       padding: 0;
     }
 
+    html {
+      font-size: var(--fonte-tamanho-base);
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: var(--fonte-principal);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
       background-color: var(--cor-fundo);
       color: var(--cor-texto);
       line-height: 1.8;
-      font-size: 1.25rem; /* 20px base para leitura confortável */
+      transition: background-color 0.3s, color 0.3s;
     }
 
-    /* Atalho de acessibilidade para navegação via teclado */
+    /* Atalho de acessibilidade teclado */
     .pular-navegacao {
       position: absolute;
-      top: -50px;
+      top: -100px;
       left: 10px;
       background: var(--cor-destaque);
       color: #FFFFFF;
-      padding: 10px 15px;
-      z-index: 100;
+      padding: 12px 20px;
+      z-index: 1000;
       font-weight: bold;
       text-decoration: none;
-      border-radius: 5px;
+      border-radius: 8px;
+      transition: top 0.2s;
     }
 
     .pular-navegacao:focus {
       top: 10px;
     }
 
-    /* Cabeçalho e Navegação */
+    /* Barra Superior de Acessibilidade */
+    .barra-acessibilidade {
+      background-color: #08233C;
+      color: #FFFFFF;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+    }
+
+    .barra-acessibilidade-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-acessibilidade {
+      background: transparent;
+      border: 1px solid #FFFFFF;
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
+
+    .btn-acessibilidade:hover,
+    .btn-acessibilidade:focus {
+      background-color: #FFFFFF;
+      color: #08233C;
+    }
+
+    /* Cabeçalho */
     header {
       background-color: var(--cor-primaria);
       color: #FFFFFF;
       padding: 15px 20px;
       position: sticky;
       top: 0;
-      z-index: 10;
-      border-bottom: 4px solid var(--cor-destaque);
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      border-bottom: 4px solid var(--cor-secundaria);
+    }
+
+    body.alto-contraste header {<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
+      background-color: #1E1E1E;
+      border-bottom-color: var(--cor-primaria);
     }
 
     .header-container {
       max-width: 1100px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.6rem;
-      font-weight: bold;
+      font-size: 1.4rem;
+      font-weight: 800;
       color: #FFFFFF;
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 10px;
     }
 
     nav a {
       color: #FFFFFF;
-      text-decoration: underline;
-      font-weight: bold;
-      font-size: 1.2rem;
-      padding: 8px 12px;
-      border-radius: 4px;
-      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s;
     }
 
     nav a:hover,
     nav a:focus {
-      background-color: #FFFFFF;
-      color: var(--cor-primaria);
-      outline: 3px solid #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.2);
+      outline: 2px solid #FFFFFF;
     }
 
-    /* Layout Geral */
+    /* Layout Geral */<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
     main {
       max-width: 1100px;
       margin: 0 auto;
@@ -110,117 +306,249 @@
 
     section {
       margin-bottom: 50px;
-      padding-top: 20px;
+      padding-top: 10px;
     }
 
     h1, h2, h3 {
       color: var(--cor-primaria);
-      margin-bottom: 15px;
       line-height: 1.3;
     }
 
+    body.alto-contraste h1,
+    body.alto-contraste h2,
+    body.alto-contraste h3 {
+      color: var(--cor-primaria);
+    }
+
     h2 {
-      font-size: 2rem;
-      border-bottom: 3px solid var(--cor-secundaria);
+      font-size: 1.7rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
+      border-bottom: 3px solid var(--cor-borda);
       padding-bottom: 10px;
     }
 
     h3 {
-      font-size: 1.5rem;
-      margin-top: 15px;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
     }
 
     p {
       margin-bottom: 15px;
+      color: var(--cor-texto-suave);
     }
 
-    /* Banner Inicial */
+    body.alto-contraste p {
+      color: var(--cor-texto-suave);
+    }
+
+    /* Banner Principal */
     .banner {
-      background-color: #EBF3FA;
-      border: 3px solid var(--cor-secundaria);
-      border-radius: 12px;
-      padding: 40px 20px;
+      background: linear-gradient(135deg, #EBF3FA 0%, #D6E4F0 100%);
+      border: 2px solid var(--cor-primaria);
+      border-radius: var(--raio-borda);
+      padding: 40px 25px;
       text-align: center;
       margin-top: 10px;
+      box-shadow: var(--sombra-card);
+    }
+
+    body.alto-contraste .banner {
+      background: #1E1E1E;
+      border-color: var(--cor-primaria);
     }
 
     .banner h1 {
-      font-size: 2.4rem;
-      margin-bottom: 20px;
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--cor-primaria);
     }
 
     .banner p {
-      font-size: 1.35rem;
+      font-size: 1.15rem;
       max-width: 800px;
       margin: 0 auto 30px auto;
+      color: var(--cor-texto);
     }
 
-    /* Botão de Ajuda em Destaque */
+    /* Botão de Emergência/Ajuda */
     .btn-ajuda {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       background-color: var(--cor-destaque);
-      color: #FFFFFF;
-      font-size: 1.6rem;
-      font-weight: bold;
-      padding: 20px 35px;
+      color: #FFFFFF !important;
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 18px 36px;
       text-decoration: none;
-      border-radius: 10px;
-      border: 3px solid #900C3F;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-      transition: transform 0.2s;
+      border-radius: 50px;
+      box-shadow: 0 6px 16px rgba(217, 56, 30, 0.35);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-ajuda:hover,
     .btn-ajuda:focus {
-      background-color: #B02A15;
-      transform: scale(1.05);
-      outline: 4px solid #000000;
+      background-color: var(--cor-destaque-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(217, 56, 30, 0.45);
+      outline: 4px solid var(--cor-texto);
     }
 
-    /* Cartões e Grades de Conteúdo */
+    /* Grades de Conteúdo */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 25px;
       margin-top: 20px;
     }
 
+    /* Estilo dos Cards */
     .card {
-      background-color: var(--cor-cartao);
+      background-color: var(--cor-card);
       border: 2px solid var(--cor-borda);
-      border-radius: 8px;
+      border-radius: var(--raio-borda);
       padding: 25px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      box-shadow: var(--sombra-card);
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
     }
 
-    .card-alerta {
-      border-left: 8px solid var(--cor-destaque);
-      background-color: #FFF5F5;
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-icone {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--cor-primaria);
     }
 
     .card-sucesso {
-      border-left: 8px solid #2E7D32;
-      background-color: #F1F8E9;
+      border-top: 6px solid var(--cor-secundaria);
     }
 
-    /* Listas Acessíveis */
-    ul.lista-dicas {
-      list-style-type: square;
-      margin-left: 30px;
-      margin-bottom: 20px;
+    .card-alerta {
+      border-top: 6px solid var(--cor-destaque);
+      background-color: var(--cor-alerta-fundo);
     }
 
-    ul.lista-dicas li {
-      margin-bottom: 12px;
+    .card-info {
+      border-top: 6px solid var(--cor-primaria);
     }
 
-    /* Seção de Ajuda Rápida / Contatos */
-    .caixa-contato {
-      background-color: #FFF3CD;
-      border: 2px solid #856404;
+    /* Simulador Interativo de Golpes */
+    .simulador-box {
+      background-color: var(--cor-card);
+      border: 3px dashed var(--cor-primaria);
+      border-radius: var(--raio-borda);
+      padding: 30px;
+      margin-top: 25px;
+    }
+
+    .mensagem-fake {
+      background-color: #E1F5FE;
+      color: #01579B;
       padding: 20px;
-      border-radius: 8px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 1rem;
+      margin: 15px 0;
+      border-left: 5px solid #0288D1;
+    }
+
+    body.alto-contraste .mensagem-fake {
+      background-color: #0288D1;
+      color: #FFFFFF;
+    }
+
+    .botoes-simulador {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
       margin-top: 20px;
+    }
+
+    .btn-opcao {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-opcao-correta {
+      background-color: var(--cor-secundaria);
+      color: white;
+    }
+
+    .btn-opcao-errada {
+      background-color: var(--cor-destaque);
+      color: white;
+    }
+
+    .feedback-simulador {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* Caixa Urgente / Contatos rápidos */
+    .caixa-urgente {
+      background-color: var(--cor-alerta-fundo);
+      border: 3px solid var(--cor-destaque);
+      border-radius: var(--raio-borda);
+      padding: 30px;
+      margin-top: 30px;
+    }
+
+    .lista-emergencia {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .lista-emergencia li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cor-borda);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+    }
+
+    .lista-emergencia li:last-child {
+      border-bottom: none;
     }
 
     /* Rodapé */
@@ -228,59 +556,100 @@
       background-color: var(--cor-primaria);
       color: #FFFFFF;
       text-align: center;
-      padding: 30px 20px;
-      margin-top: 40px;
-      border-top: 4px solid var(--cor-destaque);
+      padding: 35px 20px;
+      margin-top: 60px;
+      border-top: 5px solid var(--cor-secundaria);
+    }
+
+    body.alto-contraste footer {
+      background-color: #1E1E1E;
     }
 
     footer p {
-      margin-bottom: 10px;
-    }
-
-    footer a {
       color: #FFFFFF;
-      text-decoration: underline;
+      margin-bottom: 8px;
     }
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Todos - Guia Prático e Acessível</title>
+  
+  <!-- Estilos e Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+…      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
+</body>
+</html>
     /* Responsividade */
-    @media (max-width: 600px) {
-      body {
-        font-size: 1.15rem;
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      nav ul {
+        justify-content: space-between;
+      }
+
+      nav a {
+        padding: 8px 10px;
+        font-size: 0.85rem;
       }
 
       .banner h1 {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
       }
 
       .btn-ajuda {
         width: 100%;
-        text-align: center;
         padding: 15px 20px;
-        font-size: 1.3rem;
-      }
-
-      .header-container {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Atalho para leitores de tela e navegação por teclado -->
+  <!-- Atalho de Navegação para Leitores de Tela -->
   <a href="#conteudo-principal" class="pular-navegacao">Ir para o conteúdo principal</a>
 
-  <!-- Cabeçalho -->
+  <!-- Barra de Acessibilidade -->
+  <div class="barra-acessibilidade">
+    <div class="barra-acessibilidade-container">
+      <span>Controles de Leitura:</span>
+      <button class="btn-acessibilidade" onclick="mudarTamanhoFonte(1)" title="Aumentar Letra">
+        <i class="fa-solid fa-plus"></i> Letra Maior
+      </button>
+      <button class="btn-acessibilidade" onclick="mudarTamanhoFonte(-1)" title="Diminuir Letra">
+        <i class="fa-solid fa-minus"></i> Letra Menor
+      </button>
+      <button class="btn-acessibilidade" onclick="alternarAltoContraste()" title="Modo Noturno ou Contraste">
+        <i class="fa-solid fa-circle-half-stroke"></i> Alto Contraste
+      </button>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal -->
   <header>
     <div class="header-container">
-      <a href="#inicio" class="logo">Internet Segura para Idosos</a>
+      <a href="#inicio" class="logo">
+        <i class="fa-solid fa-shield-halved"></i> Internet Segura
+      </a>
       <nav aria-label="Navegação Principal">
         <ul>
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#dicas">Dicas</a></li>
-          <li><a href="#direitos">Direitos</a></li>
-          <li><a href="#golpes">Golpes</a></li>
+          <li><a href="#inicio"><i class="fa-solid fa-house"></i> Início</a></li>
+          <li><a href="#dicas"><i class="fa-solid fa-lightbulb"></i> Dicas</a></li>
+          <li><a href="#golpes"><i class="fa-solid fa-triangle-exclamation"></i> Golpes</a></li>
+          <li><a href="#pratica"><i class="fa-solid fa-gamepad"></i> Prática</a></li>
+          <li><a href="#direitos"><i class="fa-solid fa-scale-balanced"></i> Direitos</a></li>
         </ul>
       </nav>
     </div>
@@ -291,92 +660,158 @@
 
     <!-- SEÇÃO 1: INÍCIO -->
     <section id="inicio" class="banner">
-      <h1>Sua Segurança na Internet Vem em Primeiro Lugar</h1>
-      <p>Aprenda a usar o celular e o computador com tranquilidade, sem medo de cair em armadilhas digitais.</p>
+      <h1>Sua Tranquilidade e Segurança no Mundo Digital</h1>
+      <p>Aprenda a navegar na internet, usar o WhatsApp e o aplicativo do banco de forma simples, prática e sem medo de cair em armadilhas.</p>
       
       <!-- Botão de Ajuda em Grande Destaque -->
       <a href="#ajuda-urgente" class="btn-ajuda" role="button">
-        Preciso de Ajuda Agora!
+        <i class="fa-solid fa-phone-volume"></i> Preciso de Ajuda Urgente!
       </a>
     </section>
 
-    <!-- SEÇÃO 2: DICAS -->
+    <!-- SEÇÃO 2: DICAS PRÁTICAS DE SEGURANÇA -->
     <section id="dicas">
-      <h2>Dicas de Segurança Digital</h2>
-      <p>Pense na internet como uma rua movimentada. Siga estas orientações simples para se proteger no dia a dia:</p>
+      <h2><i class="fa-solid fa-lock"></i> Dicas de Ouro para o Dia a Dia</h2>
+      <p>A internet é como uma rua bem movimentada. Com estes 3 cuidados simples, você caminhará em segurança:</p>
 
       <div class="grid">
         <div class="card card-sucesso">
-          <h3>1. Senhas Fortes e Seguras</h3>
-          <p>Não use datas de aniversário nem nomes de familiares nas suas senhas. Misture letras, números e nunca anote a senha no verso do cartão banco.</p>
+          <div class="card-icone" style="color: var(--cor-secundaria);">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3>1. Senhas Secretas e Fortes</h3>
+          <p>Sua senha é como a chave da sua casa. Evite colocar data de nascimento ou nomes de netos. <strong>Nunca guarde o papel com a senha junto com o cartão do banco!</strong></p>
         </div>
 
         <div class="card card-sucesso">
-          <h3>2. Cuidado com Links</h3>
-          <p>Não clique em links enviados por pessoas desconhecidas no WhatsApp ou E-mail. Na dúvida, converse com um parente antes de abrir.</p>
+          <div class="card-icone" style="color: var(--cor-secundaria);">
+            <i class="fa-solid fa-link-slash"></i>
+          </div>
+          <h3>2. Cuidado com Links Estranhos</h3>
+          <p>Chegou uma mensagem com um link azul no WhatsApp dizendo que você tem dinheiro a receber? <strong>Não toque no link.</strong> Pergunte primeiro a alguém da sua confiança.</p>
         </div>
 
         <div class="card card-sucesso">
-          <h3>3. Dados Pessoais são Secretos</h3>
-          <p>Bancos e órgãos públicos não ligam pedindo senhas ou códigos enviados para o seu celular. Nunca forneça esses dados por telefone.</p>
+          <div class="card-icone" style="color: var(--cor-secundaria);">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h3>3. Seus Dados são Preciosos</h3>
+          <p>O seu banco ou o governo <strong>nunca vão ligar pedindo sua senha</strong> ou o código enviado por SMS para o seu celular. Se pedirem, desligue a ligação imediatamente!</p>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 3: DIREITOS -->
-    <section id="direitos">
-      <h2>Seus Direitos na Internet</h2>
-      <p>A lei brasileira protege você no ambiente virtual. Conheça as principais leis e garantias que protegem sua privacidade e o seu bolso:</p>
-
-      <div class="card">
-        <h3>Estatuto da Pessoa Idosa</h3>
-        <p>Garante prioridade e proteção contra qualquer tipo de discriminação, exploração financeira ou violação de privacidade, inclusive no meio digital.</p>
-      </div>
-
-      <div class="card" style="margin-top: 15px;">
-        <h3>Lei Geral de Proteção de Dados (LGPD)</h3>
-        <p>Empresas e sites só podem usar suas informações pessoais com a sua autorização. Você tem o direito de saber exatamente como seus dados estão sendo utilizados.</p>
-      </div>
-
-      <div class="card" style="margin-top: 15px;">
-        <h3>Código de Defesa do Consumidor</h3>
-        <p>Nas compras feitas pela internet, você tem até <strong>7 dias</strong> para se arrepender, cancelar o pedido e receber todo o seu dinheiro de volta.</p>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 4: GOLPES -->
+    <!-- SEÇÃO 3: IDENTIFICANDO GOLPES -->
     <section id="golpes">
-      <h2>Como Identificar e Evitar Golpes</h2>
-      <p>Os golpistas usam histórias falsas para enganar as pessoas. Veja os exemplos mais comuns:</p>
+      <h2><i class="fa-solid fa-user-ninja"></i> Conheça os Golpes Mais Comuns</h2>
+      <p>Os golpistas costumam inventar histórias urgentes para nos assustar. Veja como reconhecer:</p>
 
       <div class="grid">
         <div class="card card-alerta">
-          <h3>Golpe do WhatsApp Falso</h3>
-          <p><strong>O que é:</strong> Alguém usa a foto de um filho ou neto com um número novo dizendo que precisa de dinheiro urgente.</p>
-          <p><strong>O que fazer:</strong> Ligue para o número antigo do seu parente para confirmar antes de fazer qualquer envio de dinheiro.</p>
+          <div class="card-icone" style="color: var(--cor-destaque);">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h3>Golpe do Perfil Falso no WhatsApp</h3>
+          <p><strong>O que acontece:</strong> Uma pessoa manda mensagem com a foto do seu filho ou neto dizendo: <em>"Mudei de número, preciso pagar uma conta urgente, me manda um Pix?"</em></p>
+          <p><strong>Como agir:</strong> Não envie dinheiro! Ligue imediatamente para o <strong>número antigo</strong> daquele parente para confirmar.</p>
         </div>
 
         <div class="card card-alerta">
-          <h3>Falso Banco ou Falsa Central</h3>
-          <p><strong>O que é:</strong> Uma ligação informando uma compra suspeita no seu cartão e pedindo para você confirmar senhas ou transferir valores.</p>
-          <p><strong>O que fazer:</strong> Desligue a chamada imediatamente. Pegue o seu cartão de crédito e ligue para o número oficial que está impresso atrás dele.</p>
+          <div class="card-icone" style="color: var(--cor-destaque);">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3>Falso Atendente de Banco</h3>
+          <p><strong>O que acontece:</strong> Ligam dizendo que fizeram uma compra suspeita no seu cartão e pedem para você confirmar dados ou realizar um Pix de teste.</p>
+          <p><strong>Como agir:</strong> Desligue! Pegue seu cartão físico, veja o número impresso no verso dele e ligue você mesmo para a central do banco.</p>
         </div>
 
         <div class="card card-alerta">
-          <h3>Prêmios e Promoções Falsas</h3>
-          <p><strong>O que é:</strong> Mensagens dizendo que você ganhou uma casa, carro ou benefício do governo, mas precisa pagar uma taxa para receber.</p>
-          <p><strong>O que fazer:</strong> Desconfie! Se você não se inscreveu, não há prêmio a receber. Nunca pague nada para receber um prêmio.</p>
+          <div class="card-icone" style="color: var(--cor-destaque);">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3>Prêmios e Sorteios Falsos</h3>
+          <p><strong>O que acontece:</strong> Mensagem avisando que você ganhou uma cesta de alimentos, uma TV ou benefício do governo, mas precisa pagar o frete.</p>
+          <p><strong>Como agir:</strong> Desconfie sempre! Se você não se inscreveu em nenhum concurso, não há prêmio a receber. Ninguém cobra para entregar um prêmio real.</p>
         </div>
       </div>
+    </section>
 
-      <!-- Área de Ajuda Urgente (Linkada ao botão do banner) -->
-      <div id="ajuda-urgente" class="caixa-contato">
-        <h3>Acha que caiu em um golpe? O que fazer agora:</h3>
-        <ul class="lista-dicas">
-          <li><strong>Avise seu banco:</strong> Ligue imediatamente para a central do seu banco e peça o bloqueio do aplicativo e dos cartões.</li>
-          <li><strong>Avise um familiar:</strong> Peça ajuda a alguém de sua confiança para acompanhar o processo com você.</li>
-          <li><strong>Registre um Boletim de Ocorrência (BO):</strong> Procure a Delegacia de Polícia mais próxima ou faça pela internet com ajuda.</li>
-          <li><strong>Disque 100:</strong> Serviço público e gratuito para denúncias de violações de direitos.</li>
+    <!-- SEÇÃO 4: SIMULADOR PRÁTICO INTERATIVO -->
+    <section id="pratica">
+      <h2><i class="fa-solid fa-graduation-cap"></i> Teste Seus Conhecimentos</h2>
+      <p>Pratique aqui em um ambiente seguro! Leia a mensagem abaixo e escolha o que você faria:</p>
+
+      <div class="simulador-box">
+        <h3><i class="fa-solid fa-mobile-screen"></i> Situação de Teste:</h3>
+        <p>Você recebe a seguinte mensagem no celular de um número desconhecido:</p>
+
+        <div class="mensagem-fake">
+          "Olá vovô! Meu celular quebrou e estou usando este número provisório. Preciso pagar um remédio urgente na farmácia. Pode fazer um Pix de R$ 150 para este número? Depois te devolvo."
+        </div>
+
+        <p><strong>O que você deve fazer?</strong></p>
+
+        <div class="botoes-simulador">
+          <button class="btn-opcao btn-opcao-errada" onclick="responderSimulador(false)">
+            <i class="fa-solid fa-money-bill-transfer"></i> Fazer o Pix rápido para ajudar
+          </button>
+          <button class="btn-opcao btn-opcao-correta" onclick="responderSimulador(true)">
+            <i class="fa-solid fa-phone"></i> Ligar para o número normal do seu neto
+          </button>
+        </div>
+
+        <div id="feedback-simulador" class="feedback-simulador"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: DIREITOS DO IDOSO -->
+    <section id="direitos">
+      <h2><i class="fa-solid fa-scale-balanced"></i> Seus Direitos Protegidos por Lei</h2>
+      <p>A legislação brasileira garante proteção especial ao consumidor idoso:</p>
+
+      <div class="grid">
+        <div class="card card-info">
+          <h3>Estatuto da Pessoa Idosa</h3>
+          <p>Garante prioridade no atendimento e pune severamente qualquer tentativa de discriminação ou exploração financeira contra pessoas com mais de 60 anos.</p>
+        </div>
+
+        <div class="card card-info">
+          <h3>Direito de Arrependimento (7 Dias)</h3>
+          <p>Comprou algo pela internet ou telefone e se arrependeu? Você tem até <strong>7 dias</strong> após receber o produto para cancelar a compra e pegar todo o seu dinheiro de volta.</p>
+        </div>
+
+        <div class="card card-info">
+          <h3>Proteção de Dados (LGPD)</h3>
+          <p>Nenhuma empresa ou site tem permissão para vender ou compartilhar seus dados pessoais e número de telefone sem o seu consentimento explícito.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE EMERGÊNCIA (LINKADA AO BOTÃO DE AJUDA) -->
+    <section id="ajuda-urgente">
+      <div class="caixa-urgente">
+        <h2 style="color: var(--cor-destaque); border-bottom: none; padding-bottom: 0;">
+          <i class="fa-solid fa-hand-holding-hand"></i> Caiu em um golpe ou está com dúvidas?
+        </h2>
+        <p style="font-size: 1.1rem; color: var(--cor-texto);">Mantenha a calma! Siga este passo a passo rápido para se proteger:</p>
+
+        <ul class="lista-emergencia">
+          <li>
+            <i class="fa-solid fa-1" style="color: var(--cor-destaque); font-weight: bold;"></i>
+            <span><strong>Ligue para o seu banco:</strong> Peça o bloqueio imediato das suas senhas, cartões e aplicativos móveis.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-2" style="color: var(--cor-destaque); font-weight: bold;"></i>
+            <span><strong>Avise uma pessoa de confiança:</strong> Chame um parente ou amigo próximo para acompanhar os passos com você.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-3" style="color: var(--cor-destaque); font-weight: bold;"></i>
+            <span><strong>Registre o ocorrido:</strong> Vá até a Delegacia de Polícia mais próxima ou faça um Boletim de Ocorrência (BO) pela internet.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone" style="color: var(--cor-secundaria); font-weight: bold;"></i>
+            <span><strong>Disque 100:</strong> Ligação gratuita para denúncias de violações de direitos da pessoa idosa.</span>
+          </li>
         </ul>
       </div>
     </section>
@@ -385,9 +820,43 @@
 
   <!-- Rodapé -->
   <footer>
-    <p>Site educativo focado na segurança e bem-estar do idoso.</p>
-    <p>Desenvolvido com carinho para promover a inclusão e segurança digital.</p>
+    <p><strong>Internet Segura para Todos</strong> &mdash; Guia Educativo Acessível</p>
+    <p>Desenvolvido para promover o uso consciente, seguro e independente da tecnologia.</p>
   </footer>
 
+  <!-- Scripts para Acessibilidade e Interatividade -->
+  <script>
+    // Alterar Tamanho da Fonte
+    let tamanhoAtual = 100;
+    function mudarTamanhoFonte(delta) {
+      tamanhoAtual += delta * 10;
+      if (tamanhoAtual < 80) tamanhoAtual = 80;
+      if (tamanhoAtual > 150) tamanhoAtual = 150;
+      document.documentElement.style.fontSize = tamanhoAtual + '%';
+    }
+
+    // Alternar Alto Contraste
+    function alternarAltoContraste() {
+      document.body.classList.toggle('alto-contraste');
+    }
+
+    // Lógica do Simulador Prático
+    function responderSimulador(isCorreto) {
+      const feedback = document.getElementById('feedback-simulador');
+      feedback.style.display = 'block';
+
+      if (isCorreto) {
+        feedback.style.backgroundColor = 'var(--cor-sucesso-fundo)';
+        feedback.style.color = 'var(--cor-secundaria)';
+        feedback.style.border = '2px solid var(--cor-secundaria)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> <strong>Parabéns! Resposta Correta.</strong> Sempre ligue para o número antigo da pessoa para confirmar a história antes de fazer qualquer transferência.';
+      } else {
+        feedback.style.backgroundColor = 'var(--cor-alerta-fundo)';
+        feedback.style.color = 'var(--cor-destaque)';
+        feedback.style.border = '2px solid var(--cor-destaque)';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Atenção! Isso seria perigoso.</strong> Os golpistas usam a pressa e a emoção para nos enganar. Nunca faça um Pix para números novos sem antes falar de viva voz com seu parente pelo número antigo.';
+      }
+    }
+  </script>
 </body>
 </html>
